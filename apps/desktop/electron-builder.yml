@@ -1,0 +1,37 @@
+appId: com.dictation.app
+productName: Dictation
+copyright: Copyright © 2026
+
+directories:
+  output: ../../release
+  buildResources: build
+
+# Both uiohook-napi and koffi ship prebuilt N-API binaries (no VS C++ Build Tools needed).
+npmRebuild: false
+nodeGypRebuild: false
+
+files:
+  - dist/**/*
+  - package.json
+  - node_modules/@dictation/shared/package.json
+  - node_modules/@dictation/shared/dist/**/*
+
+asarUnpack:
+  - node_modules/uiohook-napi/**
+  - node_modules/koffi/**
+
+win:
+  icon: build/icon.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Dictation
+  artifactName: Dictation-Setup-${version}.exe

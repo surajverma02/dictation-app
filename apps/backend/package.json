@@ -1,0 +1,23 @@
+{
+  "name": "@dictation/backend",
+  "version": "0.1.0",
+  "private": true,
+  "main": "./dist/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "dev": "tsx src/index.ts",
+    "start": "node dist/index.js",
+    "test:step3": "tsx --test tests/backend.test.ts",
+    "test:tables": "tsx --test tests/table.test.ts",
+    "test:diagrams": "tsx --test tests/diagram.test.ts",
+    "test:byok": "tsx --test tests/byok.test.ts"
+  },
+  "dependencies": {
+    "@dictation/shared": "0.1.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "tsx": "4.23.16"
+  }
+}

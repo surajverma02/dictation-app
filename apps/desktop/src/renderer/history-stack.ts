@@ -1,0 +1,42 @@
+const MAX_STACK_DEPTH = 50;
+
+export interface UndoRedoState<T> {
+  past: T[];
+  present: T;
+  future: T[];
+}
+
+export function createUndoRedoState<T>(initial: T): UndoRedoState<T> {
+  return { past: [], present: initial, future: [] };
+}
+
+export function pushSnapshot<T>(
+  state: UndoRedoState<T>,
+  next: T
+): UndoRedoState<T> {
+  const past = [...state.past, state.present];
+  if (past.length > MAX_STACK_DEPTH) {
+    past.splice(0, past.length - MAX_STACK_DEPTH);
+  }
+  return { past, present: next, future: [] };
+}
+
+export function undoSnapshot<T>(state: UndoRedoState<T>): UndoRedoState<T> {
+  if (state.past.length === 0) return state;
+  const previous = state.past[state.past.length - 1];
+  return {
+    past: state.past.slice(0, -1),
+    present: previous,
+    future: [state.present, ...state.future],
+  };
+}
+
+export function redoSnapshot<T>(state: UndoRedoState<T>): UndoRedoState<T> {
+  if (state.future.length === 0) return state;
+  const next = state.future[0];
+  return {
+    past: [...state.past, state.present],
+    present: next,
+    future: state.future.slice(1),
+  };
+}

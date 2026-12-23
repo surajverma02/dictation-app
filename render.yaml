@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: dictation-backend
+    runtime: node
+    region: singapore
+    plan: free
+    buildCommand: npm install && npm run build:shared && npm run build:backend
+    startCommand: npm --workspace=@dictation/backend run start
+    healthCheckPath: /health
+    envVars:
+      - key: BACKEND_HOST
+        value: 0.0.0.0
+      - key: ALLOW_SERVER_KEYS
+        value: "false"
+      - key: RATE_LIMIT_PER_MINUTE
+        value: "20"
+      - key: MAX_AUDIO_DURATION_MS
+        value: "120000"
+      - key: STT_TIMEOUT_MS
+        value: "10000"
+      - key: LLM_TIMEOUT_MS
+        value: "4000"
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: DEEPGRAM_API_KEY
+        sync: false

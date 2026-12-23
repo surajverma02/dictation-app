@@ -1,0 +1,12 @@
+node_modules/
+dist/
+out/
+release/
+*.log
+.env
+.env.local
+tests/audio/*.webm
+tests/audio/*.wav
+tests/audio/*.mp3
+tests/audio/*.m4a
+tests/reports/

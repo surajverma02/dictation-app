@@ -1,0 +1,32 @@
+{
+  "name": "dictation-app",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build:shared": "npm --workspace=@dictation/shared run build",
+    "build:backend": "npm --workspace=@dictation/backend run build",
+    "build:desktop": "npm --workspace=@dictation/desktop run build",
+    "build": "npm run build:shared && npm run build:backend && npm run build:desktop",
+    "dev": "npm run build:shared && npm --workspace=@dictation/desktop run dev",
+    "dev:backend": "npm run build:shared && npm --workspace=@dictation/backend run dev",
+    "typecheck": "npm --workspace=@dictation/shared run typecheck && npm --workspace=@dictation/backend run typecheck && npm --workspace=@dictation/desktop run typecheck",
+    "test:step1": "npm --workspace=@dictation/desktop run test:step1",
+    "test:step2": "npm --workspace=@dictation/desktop run test:step2",
+    "test:step3": "npm --workspace=@dictation/backend run test:step3",
+    "test:step4": "npm --workspace=@dictation/desktop run test:step4",
+    "test:step6": "npm --workspace=@dictation/desktop run test:step6",
+    "test:tables": "npm --workspace=@dictation/backend run test:tables",
+    "test:diagrams": "npm --workspace=@dictation/backend run test:diagrams && npm --workspace=@dictation/desktop run test:diagram-svg",
+    "smoke:step1": "npm --workspace=@dictation/desktop run smoke:step1",
+    "eval:testset": "tsx tests/scripts/run-test-set.ts",
+    "dist:win": "npm run build:shared && npm --workspace=@dictation/desktop run dist:win"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.9.3"
+  }
+}

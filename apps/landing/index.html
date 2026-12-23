@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="en" data-theme="day">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dictation — Talk. Paste. Sketch. On Your Own Terms.</title>
+    <meta
+      name="description"
+      content="A calm, local-first Windows dictation app for English, Hindi, and Hinglish. Hold a key, speak naturally, and drop clean text, tables, or flow diagrams into any app using your own AI keys."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-name">Dictation</span>
+          <span class="brand-tag">Windows</span>
+        </a>
+
+        <nav class="header-nav" aria-label="Primary">
+          <a href="#features">Features</a>
+          <a href="#demo">Demo</a>
+          <a href="#privacy">Privacy</a>
+          <a href="#languages">Languages</a>
+          <a href="#faq">FAQ</a>
+          <a href="#feedback">Feedback</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            id="themeToggle"
+            class="theme-toggle"
+            aria-label="Toggle day and night mode"
+            title="Switch day / night theme"
+          >
+            <span class="theme-icon" id="themeIcon" aria-hidden="true">☀</span>
+            <span class="pill-switch" id="themeSwitch">
+              <span class="pill-switch-knob"></span>
+            </span>
+          </button>
+          <a
+            href="#download"
+            class="btn btn-primary btn-sm"
+            data-download-link
+          >
+            Get for Windows
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">LOCAL-FIRST WINDOWS DICTATION &bull; BYOK</p>
+            <h1 class="hero-title">
+              Speak at the speed of thought.<br />
+              Paste anywhere. <em>Own every word.</em>
+            </h1>
+            <p class="hero-sub">
+              Hold <kbd>Right Ctrl</kbd>, talk in English, Hindi, or Hinglish, and release.
+              Dictation cleans up your speech, sketches tables and flow diagrams on a quiet paper
+              page, and pastes straight into Notepad, Word, VS Code, or Chrome.
+            </p>
+            <div class="hero-punchlines" aria-label="Highlights">
+              <span>Zero subscription.</span>
+              <span>Bring your own API key.</span>
+              <span>Your voice stays yours.</span>
+            </div>
+            <div class="hero-cta-row" id="download">
+              <!-- Replace the href below with your GitHub Release / hosted .exe URL -->
+              <a
+                href="https://github.com/YOUR_USERNAME/YOUR_REPO/releases/latest/download/Dictation-Setup-0.1.0.exe"
+                class="btn btn-primary btn-lg"
+                data-download-link
+              >
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v12" />
+                  <path d="M7 10l5 5 5-5" />
+                  <path d="M5 20h14" />
+                </svg>
+                <span>Get for Windows (.exe)</span>
+              </a>
+              <a href="#demo" class="btn btn-secondary btn-lg">Watch Demo</a>
+            </div>
+            <p class="download-meta">
+              Windows 10 / 11 (64-bit) &bull; v0.1.0 &bull; ~117 MB &bull; Unsigned indie build
+              (<a href="#faq">SmartScreen info</a>)
+            </p>
+          </div>
+
+          <!-- Vintage paper sheet visual mockup -->
+          <div class="hero-visual" aria-label="Preview of Dictation paper page interface">
+            <div class="paper-mock">
+              <div class="paper-mock-bar">
+                <span class="mock-page-pill">Page 1 &#9662;</span>
+                <span class="mock-bar-dots">
+                  <span></span><span></span><span></span>
+                </span>
+              </div>
+              <div class="paper-mock-body">
+                <p class="mock-earlier">The launch moves to Friday.</p>
+                <h2 class="mock-heading">LAUNCH WEEK</h2>
+                <div class="mock-rule"></div>
+
+                <table class="mock-table">
+                  <thead>
+                    <tr>
+                      <th>DAY</th>
+                      <th>TASK</th>
+                      <th>OWNER</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Mon</td>
+                      <td>Record the demo</td>
+                      <td>Nishant</td>
+                    </tr>
+                    <tr>
+                      <td>Tue</td>
+                      <td>Write the post</td>
+                      <td>Aarav</td>
+                    </tr>
+                    <tr>
+                      <td>Wed</td>
+                      <td>Ship it</td>
+                      <td>Team</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <div class="mock-diamond" aria-hidden="true">
+                  <span></span><i></i><span></span>
+                </div>
+
+                <svg class="mock-diagram" viewBox="0 0 420 76" fill="none" stroke="currentColor" stroke-width="1.6" aria-label="Sample flow diagram: Idea to Draft to Review to Ship">
+                  <rect x="6" y="14" width="84" height="46" rx="23" />
+                  <text x="48" y="42" text-anchor="middle" stroke="none" fill="currentColor">Idea</text>
+                  <path d="M90 37h22" />
+                  <path d="M106 32l6 5-6 5" />
+
+                  <rect x="114" y="16" width="84" height="42" rx="4" />
+                  <text x="156" y="42" text-anchor="middle" stroke="none" fill="currentColor">Draft</text>
+                  <path d="M198 37h22" />
+                  <path d="M214 32l6 5-6 5" />
+
+                  <rect x="222" y="16" width="84" height="42" rx="4" />
+                  <text x="264" y="42" text-anchor="middle" stroke="none" fill="currentColor">Review</text>
+                  <path d="M306 37h22" />
+                  <path d="M322 32l6 5-6 5" />
+
+                  <rect x="330" y="14" width="84" height="46" rx="23" />
+                  <text x="372" y="42" text-anchor="middle" stroke="none" fill="currentColor">Ship</text>
+                </svg>
+
+                <p class="mock-cursor-line">
+                  Kal afternoon mein meeting hai, to update bhej dena.<span class="mock-caret"></span>
+                </p>
+              </div>
+              <div class="mock-widget">
+                <span class="mock-dot"></span>
+                <span>Listening &middot; Release Right Ctrl</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features -->
+      <section class="section" id="features">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">BUILT FOR DAILY FLOW</p>
+            <h2>A quiet tool that does the boring typing for you.</h2>
+            <p class="section-lead">
+              No cluttered dashboards or bloated menus. Just a warm paper workspace and a global
+              hotkey that works wherever your cursor is.
+            </p>
+          </div>
+
+          <div class="feature-grid">
+            <article class="feature-card">
+              <span class="feature-num">01</span>
+              <h3>Hold-to-Talk Anywhere</h3>
+              <p>
+                Hold <kbd>Right Ctrl</kbd>, <kbd>Right Alt</kbd>, or <kbd>F8</kbd> in Notepad,
+                Word, Chrome, Slack, or VS Code. Text pastes right at your cursor and restores your
+                previous clipboard.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <span class="feature-num">02</span>
+              <h3>Smart Cleanup, Never Rewritten</h3>
+              <p>
+                Filler words like &ldquo;um&rdquo; and &ldquo;uh&rdquo; disappear, punctuation
+                snaps into place, and your meaning stays untouched. If the LLM ever times out, the
+                raw transcript falls through safely.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <span class="feature-num">03</span>
+              <h3>Voice &rarr; Tables &amp; Flowcharts</h3>
+              <p>
+                Say &ldquo;Make a table of&hellip;&rdquo; or &ldquo;Draw a flow diagram
+                of&hellip;&rdquo; to sketch open-sided ink tables and clean diagrams with animated
+                ink draw reveal. Export to PNG, CSV, Mermaid, Markdown, or full-bleed PDF.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <span class="feature-num">04</span>
+              <h3>Multi-Page Paper Notebook</h3>
+              <p>
+                Every dictation lands in your local history and on your paper canvas so you never
+                lose a thought. Switch Day &amp; Night modes, undo/redo, rename pages, and export
+                cleanly with zero white margins.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <span class="feature-num">05</span>
+              <h3>Personal Dictionary</h3>
+              <p>
+                Add team names, acronyms, and Hinglish spellings once so speech-to-text stops
+                mangling <code>k8s</code>, <code>GraphQL</code>, or your coworkers&rsquo; names.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <span class="feature-num">06</span>
+              <h3>Bring Your Own AI Keys</h3>
+              <p>
+                Use Gemini, Groq, OpenAI (GPT), Deepgram, Claude, or Grok directly in
+                <strong>Settings &rarr; Advanced</strong>. Pay only your provider&rsquo;s raw API
+                cost — zero middleman markup.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Screenshots showcase slots -->
+      <section class="section section-alt" id="screenshots">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">INSIDE THE APP</p>
+            <h2>Designed to feel like ink on warm paper.</h2>
+          </div>
+          <div class="shots-grid">
+            <figure class="shot-card">
+              <div class="shot-slot" data-img-slot="assets/screenshot-day.png">
+                <img src="./assets/screenshot-day.png" alt="Dictation Day Mode paper workspace" loading="lazy" onerror="this.remove(); this.parentElement.classList.add('shot-placeholder');" />
+                <div class="shot-placeholder-copy">
+                  <strong>Day Mode Screenshot</strong>
+                  <span>Drop <code>assets/screenshot-day.png</code></span>
+                </div>
+              </div>
+              <figcaption>Day mode — speckled parchment, ink-ruled tables, and Settings sidebar.</figcaption>
+            </figure>
+
+            <figure class="shot-card">
+              <div class="shot-slot" data-img-slot="assets/screenshot-night.png">
+                <img src="./assets/screenshot-night.png" alt="Dictation Night Mode obsidian workspace" loading="lazy" onerror="this.remove(); this.parentElement.classList.add('shot-placeholder');" />
+                <div class="shot-placeholder-copy">
+                  <strong>Night Mode Screenshot</strong>
+                  <span>Drop <code>assets/screenshot-night.png</code></span>
+                </div>
+              </div>
+              <figcaption>Night mode — warm obsidian canvas with muted gold accents.</figcaption>
+            </figure>
+
+            <figure class="shot-card">
+              <div class="shot-slot" data-img-slot="assets/screenshot-history.png">
+                <img src="./assets/screenshot-history.png" alt="Dictation local History sidebar" loading="lazy" onerror="this.remove(); this.parentElement.classList.add('shot-placeholder');" />
+                <div class="shot-placeholder-copy">
+                  <strong>History &amp; BYOK Screenshot</strong>
+                  <span>Drop <code>assets/screenshot-history.png</code></span>
+                </div>
+              </div>
+              <figcaption>Searchable local history — compare raw vs. cleaned text in one click.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Demo video -->
+      <section class="section" id="demo">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">SEE IT IN ACTION</p>
+            <h2>From spoken Hinglish to clean text, table, and flowchart in seconds.</h2>
+          </div>
+
+          <div class="video-frame">
+            <video
+              id="demoVideo"
+              controls
+              preload="metadata"
+              poster="./assets/demo-poster.png"
+              playsinline
+            >
+              <source src="./assets/demo.mp4" type="video/mp4" />
+              Your browser does not support embedded video playback.
+            </video>
+            <div class="video-fallback" id="videoFallback" hidden>
+              <span class="video-badge">DEMO VIDEO SLOT</span>
+              <h3>Add your 60-second walkthrough</h3>
+              <p>
+                Record a quick screen capture of hold-to-talk dictation, a table command, and a
+                flow diagram, then save it as <code>apps/landing/assets/demo.mp4</code>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Privacy & Security -->
+      <section class="section section-alt" id="privacy">
+        <div class="container privacy-grid">
+          <div>
+            <p class="eyebrow">LOCAL-FIRST SECURITY</p>
+            <h2>Your notes never live on our servers.</h2>
+            <p class="section-lead">
+              Dictation keeps your notebook, settings, dictionary, and dictation history right on
+              your Windows PC. Audio recordings are deleted automatically after a successful paste.
+            </p>
+            <ul class="privacy-list">
+              <li>
+                <strong>Encrypted API keys (Windows DPAPI)</strong> — Keys you add in
+                <em>Settings &rarr; Advanced</em> are encrypted locally with OS-level storage and
+                never sent back to the UI in plain text.
+              </li>
+              <li>
+                <strong>Zero audio or transcript logging</strong> — The stateless backend proxy logs
+                only timing metrics (ms), byte counts, and numeric token usage — never what you
+                said.
+              </li>
+              <li>
+                <strong>Zero cloud database</strong> — Your history (last 100 items) and notebook
+                pages are stored strictly in your local Windows <code>AppData</code> folder.
+              </li>
+              <li>
+                <strong>Prompt-injection hardened</strong> — Transcripts are wrapped in strict XML
+                delimiters so spoken words can&rsquo;t hijack the cleanup model.
+              </li>
+            </ul>
+          </div>
+
+          <div class="security-card">
+            <span class="security-card-label">DATA FLOW</span>
+            <ol class="flow-steps">
+              <li>
+                <span class="step-dot">1</span>
+                <div>
+                  <strong>You hold Right Ctrl</strong>
+                  <p>Mic captures audio locally in RAM &rarr; temporary clip on disk.</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-dot">2</span>
+                <div>
+                  <strong>HTTPS pass-through with your key</strong>
+                  <p>Sent straight to your chosen STT &amp; LLM provider; nothing saved server-side.</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-dot">3</span>
+                <div>
+                  <strong>Paste &amp; delete</strong>
+                  <p>Text pastes into your app, clipboard restores, audio clip is deleted.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- Languages -->
+      <section class="section" id="languages">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">MULTILINGUAL BY DEFAULT</p>
+            <h2>Think in Hinglish. Write in English. Switch effortlessly.</h2>
+            <p class="section-lead">
+              Built for how bilingual teams actually speak — whether you want Roman script for Slack
+              or Devanagari for formal documents.
+            </p>
+          </div>
+
+          <div class="lang-grid">
+            <div class="lang-card">
+              <h3>English</h3>
+              <p class="lang-sample">&ldquo;Ship the demo video before Friday standup.&rdquo;</p>
+              <span class="lang-tag">Full punctuation &amp; cleanup</span>
+            </div>
+            <div class="lang-card">
+              <h3>Hinglish (Roman)</h3>
+              <p class="lang-sample">&ldquo;Kal afternoon mein meeting hai, to update bhej dena.&rdquo;</p>
+              <span class="lang-tag">Natural code-switching</span>
+            </div>
+            <div class="lang-card">
+              <h3>Hinglish &amp; Hindi (Devanagari)</h3>
+              <p class="lang-sample">&ldquo;&#2325;&#2354; meeting &#2361;&#2376;, please &#2330;&#2375;&#2325; &#2325;&#2352; &#2354;&#2375;&#2344;&#2366;&#2404;&rdquo;</p>
+              <span class="lang-tag">Clean script control</span>
+            </div>
+            <div class="lang-card">
+              <h3>Auto-detect &amp; 99+ languages</h3>
+              <p class="lang-sample">Supported by Whisper, Gemini, Deepgram Nova-3, and OpenAI.</p>
+              <span class="lang-tag">Depends on chosen provider</span>
+            </div>
+          </div>
+
+          <div class="provider-strip">
+            <span class="provider-strip-label">Supported BYOK providers:</span>
+            <span class="provider-pill">Gemini (STT + LLM)</span>
+            <span class="provider-pill">Groq Whisper (STT + LLM)</span>
+            <span class="provider-pill">OpenAI GPT (STT + LLM)</span>
+            <span class="provider-pill">Deepgram Nova-3 (STT)</span>
+            <span class="provider-pill">Claude (LLM)</span>
+            <span class="provider-pill">Grok xAI (LLM)</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section section-alt" id="faq">
+        <div class="container faq-wrap">
+          <div class="section-head">
+            <p class="eyebrow">QUESTIONS &amp; ANSWERS</p>
+            <h2>Everything you might wonder before installing.</h2>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>Is Dictation free? Do I pay for API usage?</summary>
+              <p>
+                Yes — the Windows app is free to use. Instead of charging a monthly subscription,
+                you enter your own API key in <strong>Settings &rarr; Advanced</strong> (Gemini,
+                Groq, OpenAI, Deepgram, Claude, or Grok). You only pay your chosen provider
+                directly, and several offer generous free tiers for personal use.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>Why are Claude and Grok listed for Cleanup LLM but not Speech-to-Text?</summary>
+              <p>
+                Anthropic (Claude) and xAI (Grok) currently do not offer a dedicated
+                speech-to-text transcription API. You can pair them with Gemini, Groq Whisper,
+                OpenAI, or Deepgram for transcription and let Claude or Grok handle cleanup, tables,
+                and flow diagrams.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>Windows showed a &ldquo;Windows protected your PC&rdquo; SmartScreen warning.</summary>
+              <p>
+                Version 0.1.0 is an unsigned indie build (code-signing certificates cost several
+                hundred dollars per year). Click <strong>More info &rarr; Run anyway</strong> to
+                install. You can verify the source code or build the installer yourself anytime.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>Where is my data stored? Does it delete my voice recordings?</summary>
+              <p>
+                Your notebook pages, history (capped at 100 entries), dictionary, and encrypted API
+                keys stay on your Windows PC inside <code>AppData\Roaming\@dictation\desktop</code>.
+                Audio clips are sent only to transcribe your current sentence and deleted right
+                after pasting.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>Which apps can I dictate into?</summary>
+              <p>
+                Any Windows app that accepts <kbd>Ctrl+V</kbd>: Notepad, Microsoft Word, Google
+                Docs, Chrome, Slack, Discord, Notion, WhatsApp Desktop, and VS Code. Tables paste
+                as styled HTML in Word and clean Markdown in plain-text editors.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>Does it work on Mac or Linux?</summary>
+              <p>
+                Version 1 is built specifically for Windows 10 and 11 (64-bit) using native Windows
+                key simulation and DPAPI encryption.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Feedback form (Web3Forms) -->
+      <section class="section" id="feedback">
+        <div class="container feedback-grid">
+          <div>
+            <p class="eyebrow">SEND FEEDBACK</p>
+            <h2>Found a bug or want a feature? Tell me directly.</h2>
+            <p class="section-lead">
+              Every message goes straight to my inbox via Web3Forms — no account required, no
+              tracking cookies.
+            </p>
+          </div>
+
+          <form
+            id="feedbackForm"
+            class="feedback-form"
+            action="https://api.web3forms.com/submit"
+            method="POST"
+          >
+            <!-- Replace YOUR_WEB3FORMS_ACCESS_KEY with your key from https://web3forms.com -->
+            <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY" />
+            <input type="hidden" name="subject" value="Dictation App Feedback" />
+            <input type="hidden" name="from_name" value="Dictation Landing Page" />
+            <input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" autocomplete="off" />
+
+            <label class="form-field">
+              <span>Name</span>
+              <input type="text" name="name" placeholder="Your name" required />
+            </label>
+
+            <label class="form-field">
+              <span>Email</span>
+              <input type="email" name="email" placeholder="you@example.com" required />
+            </label>
+
+            <label class="form-field">
+              <span>Topic</span>
+              <select name="topic">
+                <option value="Feature Request">Feature request</option>
+                <option value="Bug Report">Bug report</option>
+                <option value="Language Accuracy">Language / Hinglish accuracy</option>
+                <option value="General Feedback">General feedback</option>
+              </select>
+            </label>
+
+            <label class="form-field">
+              <span>Message</span>
+              <textarea
+                name="message"
+                rows="4"
+                placeholder="Tell me what worked well or what could be better..."
+                required
+              ></textarea>
+            </label>
+
+            <button type="submit" id="feedbackSubmit" class="btn btn-primary btn-full">
+              Send Feedback
+            </button>
+            <p id="feedbackStatus" class="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>Dictation &bull; Quiet, local-first Windows dictation.</span>
+        </div>
+        <div class="footer-links">
+          <a href="#features">Features</a>
+          <a href="#privacy">Privacy</a>
+          <a href="#faq">FAQ</a>
+          <a href="#feedback">Feedback</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
