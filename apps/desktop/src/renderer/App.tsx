@@ -2111,6 +2111,12 @@ export function App() {
                       Clear Keys
                     </button>
                   </div>
+                  {byokSttProvider !== 'server' && byokLlmProvider === 'server' && (
+                    <p className="byok-error">
+                      Cleanup LLM is still on Server default — pick a provider &amp; add your key
+                      above to enable cleanup, tables, and flow diagrams.
+                    </p>
+                  )}
                   {byokMessage && <span className="byok-ok">{byokMessage}</span>}
                   {byokError && <span className="byok-error">{byokError}</span>}
                 </div>

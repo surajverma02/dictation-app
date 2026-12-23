@@ -22,7 +22,7 @@ export const TableDataSchema = z
   .object({
     title: z.string().trim().max(120).default('Table'),
     headers: z.array(z.string().trim().min(1).max(80)).min(1).max(12),
-    rows: z.array(z.array(z.string().trim().max(240)).min(1).max(12)).min(1).max(50),
+    rows: z.array(z.array(z.string().trim().max(240)).min(1).max(12)).max(50).default([]),
   })
   .superRefine((data, ctx) => {
     const colCount = data.headers.length;
@@ -51,6 +51,7 @@ export function buildTableSystemPrompt(input: {
     '- Every row in "rows" MUST have the exact same number of strings as "headers".',
     '- Use ONLY information explicitly spoken in the transcript. NEVER invent rows, columns, numbers, or values.',
     '- If a spoken cell value is missing, use an empty string "".',
+    '- If the speaker asks for an empty table with no data, return one row of empty strings "" matching the header count.',
     '- Remove filler words (um, uh, ah) and apply clear spoken self-corrections.',
     '- Keep the speaker’s language and meaning.',
     '- Output raw JSON only with no markdown fences and no commentary.',
@@ -100,12 +101,17 @@ export function parseAndValidateTableJson(
     return { valid: false, reason: 'schema_mismatch' };
   }
 
+  const normalizedRows =
+    result.data.rows.length > 0
+      ? result.data.rows
+      : [Array.from({ length: result.data.headers.length }, () => '')];
+
   return {
     valid: true,
     table: {
       title: result.data.title || 'Table',
       headers: result.data.headers,
-      rows: result.data.rows,
+      rows: normalizedRows,
     },
   };
 }

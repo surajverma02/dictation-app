@@ -89,6 +89,14 @@ describe('Tables feature (after Step 6)', () => {
 
     const badJson = parseAndValidateTableJson('not valid json');
     assert.equal(badJson.valid, false);
+
+    const emptyRows = parseAndValidateTableJson(
+      '{"title":"Marks","headers":["Name","Marks"],"rows":[]}'
+    );
+    assert.equal(emptyRows.valid, true);
+    if (emptyRows.valid) {
+      assert.deepEqual(emptyRows.table.rows, [['', '']]);
+    }
   });
 
   it('formats tables to safe Markdown, styled Word HTML, and CSV', () => {
