@@ -51,6 +51,18 @@ const VALID_LLM_PROVIDERS = new Set<ByokLlmProvider>([
   'grok',
 ]);
 
+function stripSurroundingQuotes(value: string): string {
+  const trimmed = value.trim();
+  if (
+    trimmed.length >= 2 &&
+    ((trimmed.startsWith('"') && trimmed.endsWith('"')) ||
+      (trimmed.startsWith("'") && trimmed.endsWith("'")))
+  ) {
+    return trimmed.slice(1, -1).trim();
+  }
+  return trimmed;
+}
+
 function normalizeBackendUrl(raw: string | undefined): string {
   const trimmed = (raw ?? '').trim().replace(/\/+$/, '');
   if (!trimmed) return '';
@@ -194,7 +206,7 @@ export class ByokStore {
     }
 
     if (input.sttApiKey !== undefined) {
-      const trimmed = input.sttApiKey.trim();
+      const trimmed = stripSurroundingQuotes(input.sttApiKey);
       if (trimmed === '') {
         delete next.sttApiKeyEnc;
       } else {
@@ -219,7 +231,7 @@ export class ByokStore {
     }
 
     if (input.llmApiKey !== undefined) {
-      const trimmed = input.llmApiKey.trim();
+      const trimmed = stripSurroundingQuotes(input.llmApiKey);
       if (trimmed === '') {
         delete next.llmApiKeyEnc;
       } else {

@@ -68,11 +68,23 @@ function readHeader(req: http.IncomingMessage, name: string): string {
   return typeof raw === 'string' ? raw.trim() : '';
 }
 
+function stripSurroundingQuotes(value: string): string {
+  const trimmed = value.trim();
+  if (
+    trimmed.length >= 2 &&
+    ((trimmed.startsWith('"') && trimmed.endsWith('"')) ||
+      (trimmed.startsWith("'") && trimmed.endsWith("'")))
+  ) {
+    return trimmed.slice(1, -1).trim();
+  }
+  return trimmed;
+}
+
 function parseByokSttHeaders(
   req: http.IncomingMessage
 ): { ok: true; byok?: ByokSttRequest } | { ok: false; message: string } {
   const provider = readHeader(req, 'x-byok-stt-provider').toLowerCase();
-  const apiKey = readHeader(req, 'x-byok-stt-key');
+  const apiKey = stripSurroundingQuotes(readHeader(req, 'x-byok-stt-key'));
   const model = readHeader(req, 'x-byok-stt-model');
 
   if (!provider || provider === 'server') {
@@ -107,7 +119,7 @@ function parseByokLlmHeaders(
   req: http.IncomingMessage
 ): { ok: true; byok?: ByokLlmRequest } | { ok: false; message: string } {
   const provider = readHeader(req, 'x-byok-llm-provider').toLowerCase();
-  const apiKey = readHeader(req, 'x-byok-llm-key');
+  const apiKey = stripSurroundingQuotes(readHeader(req, 'x-byok-llm-key'));
   const model = readHeader(req, 'x-byok-llm-model');
 
   if (!provider || provider === 'server') {
@@ -575,6 +587,7 @@ export function createDictationServer(options: CreateServerOptions): http.Server
         sttAttempts,
         backendTotalMs,
         errorCode: errorToSend.code,
+        upstreamStatus: errorToSend.upstreamStatus,
       });
       sendError(
         res,

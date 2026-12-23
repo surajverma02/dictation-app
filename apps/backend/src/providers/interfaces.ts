@@ -25,6 +25,7 @@ export class SttError extends Error {
   readonly code: 'STT_NOT_CONFIGURED' | 'STT_TIMEOUT' | 'STT_FAILED';
   readonly retryable: boolean;
   readonly httpStatus: number;
+  readonly upstreamStatus?: number;
 
   constructor(
     message: string,
@@ -32,6 +33,7 @@ export class SttError extends Error {
       code: 'STT_NOT_CONFIGURED' | 'STT_TIMEOUT' | 'STT_FAILED';
       retryable: boolean;
       httpStatus: number;
+      upstreamStatus?: number;
     }
   ) {
     super(message);
@@ -39,6 +41,7 @@ export class SttError extends Error {
     this.code = codeFrom(options.code);
     this.retryable = options.retryable;
     this.httpStatus = options.httpStatus;
+    this.upstreamStatus = options.upstreamStatus;
   }
 }
 

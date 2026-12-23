@@ -27,6 +27,7 @@ export interface DictateLogFields {
   llmThoughtTokens?: number;
   backendTotalMs: number;
   errorCode?: string;
+  upstreamStatus?: number;
 }
 
 export function logDictate(fields: DictateLogFields): void {
@@ -54,6 +55,7 @@ export function logDictate(fields: DictateLogFields): void {
   if (fields.llmThoughtTokens !== undefined) parts.push(`llmThoughtTok=${fields.llmThoughtTokens}`);
   parts.push(`totalMs=${fields.backendTotalMs}`);
   if (fields.errorCode) parts.push(`error=${fields.errorCode}`);
+  if (fields.upstreamStatus !== undefined) parts.push(`upstream=${fields.upstreamStatus}`);
   console.info(parts.join(' '));
 }
 

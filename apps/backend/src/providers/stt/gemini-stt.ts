@@ -142,11 +142,11 @@ export class GeminiSttProvider implements SpeechToTextProvider {
         const retryable = response.status === 429 || response.status >= 500;
         let detail = `Gemini returned HTTP ${response.status}.`;
         if (response.status === 401 || response.status === 403) {
-          detail = `Gemini authentication failed (HTTP ${response.status}). Check GEMINI_API_KEY on the backend.`;
+          detail = `Gemini authentication failed (HTTP ${response.status}). Check your Gemini API key in Settings -> Advanced (without quotes).`;
         } else if (response.status === 404) {
-          detail = `Gemini model "${this.model}" was not found (HTTP 404). Check GEMINI_STT_MODEL in .env.`;
+          detail = `Gemini model "${this.model}" was not found (HTTP 404). Check the STT model name.`;
         } else if (response.status === 400) {
-          detail = 'Gemini rejected the request or audio format (HTTP 400).';
+          detail = 'Gemini rejected the request or API key format (HTTP 400). Re-paste your key without quotes.';
         } else if (response.status === 429) {
           detail = 'Gemini rate limit reached (HTTP 429).';
         }
@@ -154,6 +154,7 @@ export class GeminiSttProvider implements SpeechToTextProvider {
           code: 'STT_FAILED',
           retryable,
           httpStatus: response.status === 429 ? 429 : 502,
+          upstreamStatus: response.status,
         });
       }
 
