@@ -8,6 +8,7 @@
       name="description"
       content="A calm, local-first Windows dictation app for English, Hindi, and Hinglish. Hold a key, speak naturally, and drop clean text, tables, or flow diagrams into any app using your own AI keys."
     />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Figtree:wght@400;500;600;700&display=swap" />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
@@ -21,9 +22,9 @@
 
         <nav class="header-nav" aria-label="Primary">
           <a href="#features">Features</a>
+          <a href="#how-to-use">How to Use</a>
           <a href="#demo">Demo</a>
           <a href="#privacy">Privacy</a>
-          <a href="#languages">Languages</a>
           <a href="#faq">FAQ</a>
           <a href="#feedback">Feedback</a>
         </nav>
@@ -247,8 +248,252 @@
         </div>
       </section>
 
+      <!-- How to Use (Interactive 3-Slide Guide) -->
+      <section class="section section-alt" id="how-to-use">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">HOW TO USE</p>
+            <h2>Up and running in three simple steps.</h2>
+            <p class="section-lead">
+              Step through the cards below to add your own AI keys, trigger dictation with
+              <kbd>Right Ctrl</kbd>, and edit anything on your paper page.
+            </p>
+          </div>
+
+          <div class="howto-shell" data-howto>
+            <div class="howto-tabs" role="tablist" aria-label="How to use steps">
+              <button
+                type="button"
+                role="tab"
+                class="howto-tab is-active"
+                aria-selected="true"
+                aria-controls="howto-panel-1"
+                data-howto-tab="0"
+              >
+                <span class="howto-tab-num">01</span>
+                <span>Add API Keys</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                class="howto-tab"
+                aria-selected="false"
+                aria-controls="howto-panel-2"
+                data-howto-tab="1"
+              >
+                <span class="howto-tab-num">02</span>
+                <span>Hold Right Ctrl</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                class="howto-tab"
+                aria-selected="false"
+                aria-controls="howto-panel-3"
+                data-howto-tab="2"
+              >
+                <span class="howto-tab-num">03</span>
+                <span>Edit Any Block</span>
+              </button>
+            </div>
+
+            <div class="howto-viewport">
+              <div class="howto-track" id="howtoTrack">
+                <!-- Slide 1: Add Keys -->
+                <article class="howto-slide" id="howto-panel-1" role="tabpanel">
+                  <div class="howto-copy">
+                    <span class="howto-badge">STEP 1 OF 3 &bull; ONE-TIME SETUP</span>
+                    <h3>Add your API keys in Settings &rarr; Advanced</h3>
+                    <p>
+                      Open the Settings icon on the bottom floating dock, switch to the
+                      <strong>Advanced</strong> tab, and add keys for the two roles below:
+                    </p>
+                    <ul class="howto-points">
+                      <li>
+                        <strong>Speech-to-Text (STT)</strong> — Turns your voice into raw text.
+                        Choose <em>Gemini</em>, <em>Groq (Whisper)</em>, <em>OpenAI</em>, or
+                        <em>Deepgram</em>.
+                      </li>
+                      <li>
+                        <strong>Cleanup &amp; Structure LLM</strong> — Removes filler words, fixes
+                        punctuation, and builds tables &amp; flow diagrams. Choose <em>Gemini</em>,
+                        <em>Claude</em>, <em>GPT (OpenAI)</em>, <em>Groq</em>, or <em>Grok</em>.
+                      </li>
+                      <li>
+                        <strong>Shortcut:</strong> You can paste the <em>same</em> Gemini, Groq, or
+                        OpenAI key in both boxes. Keys are encrypted locally with Windows DPAPI.
+                      </li>
+                    </ul>
+                    <p class="howto-tip">
+                      Tip: Copy only the raw key — no extra spaces or quotation marks — then click
+                      <strong>Save Keys</strong>.
+                    </p>
+                  </div>
+
+                  <div class="howto-visual" aria-label="Mockup of BYOK Settings Advanced panel">
+                    <div class="howto-mock">
+                      <div class="howto-mock-head">
+                        <span>Settings &rarr; Advanced</span>
+                        <span class="howto-pill-ok">Encrypted</span>
+                      </div>
+                      <div class="howto-field-group">
+                        <span class="howto-group-label">SPEECH-TO-TEXT</span>
+                        <div class="howto-row"><span>Provider</span><span class="howto-val">Gemini &#9662;</span></div>
+                        <div class="howto-row"><span>API Key</span><span class="howto-val howto-mask">&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;</span></div>
+                        <div class="howto-row"><span>Model</span><span class="howto-val">gemini-3.1-flash-lite</span></div>
+                      </div>
+                      <div class="howto-field-group">
+                        <span class="howto-group-label">CLEANUP &amp; STRUCTURE LLM</span>
+                        <div class="howto-row"><span>Provider</span><span class="howto-val">Gemini / Claude / GPT &#9662;</span></div>
+                        <div class="howto-row"><span>API Key</span><span class="howto-val howto-mask">&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;</span></div>
+                        <div class="howto-row"><span>Model</span><span class="howto-val">gemini-3.1-flash-lite</span></div>
+                      </div>
+                      <div class="howto-mock-btn">Save Keys</div>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- Slide 2: Hold Right Ctrl -->
+                <article class="howto-slide" id="howto-panel-2" role="tabpanel">
+                  <div class="howto-copy">
+                    <span class="howto-badge">STEP 2 OF 3 &bull; DICTATE ANYWHERE</span>
+                    <h3>Hold <kbd>Right Ctrl</kbd>, speak naturally, and release</h3>
+                    <p>
+                      Click inside any app (Notepad, Word, Chrome, VS Code, or the Dictation paper
+                      page) — you don&rsquo;t even need to bring Dictation to the front.
+                    </p>
+                    <ul class="howto-points">
+                      <li>
+                        <strong>Hold</strong> <kbd>Right Ctrl</kbd> (or change it to
+                        <kbd>Right Alt</kbd> / <kbd>F8</kbd> in Settings) until the bottom pill
+                        turns amber: <em>Listening&hellip;</em>
+                      </li>
+                      <li>
+                        <strong>Speak normally:</strong> plain sentences paste at your cursor and
+                        save to your page. Say <em>&ldquo;Make a table of&hellip;&rdquo;</em> or
+                        <em>&ldquo;Draw a flow diagram of&hellip;&rdquo;</em> to sketch it on paper.
+                      </li>
+                      <li>
+                        <strong>Release</strong> to paste automatically — your previous clipboard
+                        is restored right after.
+                      </li>
+                    </ul>
+                    <p class="howto-tip">
+                      Works in English, Hindi, and Hinglish (Roman or Devanagari script).
+                    </p>
+                  </div>
+
+                  <div class="howto-visual" aria-label="Example dictation outputs">
+                    <div class="howto-mock">
+                      <div class="howto-mock-head">
+                        <span>Hold <kbd>Right Ctrl</kbd> &rarr; Release</span>
+                        <span class="howto-pill-live"><i class="mock-dot"></i> Output</span>
+                      </div>
+                      <div class="howto-output-card">
+                        <span class="howto-out-tag">TEXT</span>
+                        <p>&ldquo;Kal afternoon mein meeting hai, to update bhej dena.&rdquo;</p>
+                      </div>
+                      <div class="howto-output-card">
+                        <span class="howto-out-tag">TABLE</span>
+                        <div class="howto-mini-table">
+                          <span><strong>NAME</strong></span><span><strong>MARKS</strong></span>
+                          <span>Aarav</span><span>94</span>
+                          <span>Nishant</span><span>89</span>
+                        </div>
+                      </div>
+                      <div class="howto-output-card">
+                        <span class="howto-out-tag">FLOW DIAGRAM</span>
+                        <p class="howto-flow-line">
+                          <span class="howto-oval">Idea</span> &rarr; <span class="howto-box">Process</span> &rarr; <span class="howto-oval">Ship</span>
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- Slide 3: Edit Any Block -->
+                <article class="howto-slide" id="howto-panel-3" role="tabpanel">
+                  <div class="howto-copy">
+                    <span class="howto-badge">STEP 3 OF 3 &bull; REFINE &amp; EXPORT</span>
+                    <h3>Click directly into any text, table, or diagram block</h3>
+                    <p>
+                      Every block on your paper page stays live and editable — hover over a block to
+                      reveal its quick action bar.
+                    </p>
+                    <ul class="howto-points">
+                      <li>
+                        <strong>Text blocks:</strong> click anywhere to edit words, press
+                        <kbd>Backspace</kbd> on an empty line to remove, or hit
+                        <strong>Copy / Remove</strong> on hover.
+                      </li>
+                      <li>
+                        <strong>Table blocks:</strong> edit the title, headers, or any cell inline;
+                        add rows with <strong>+ Row</strong>; export as <strong>Copy table</strong>,
+                        <strong>MD</strong>, or <strong>CSV</strong>.
+                      </li>
+                      <li>
+                        <strong>Diagram blocks:</strong> edit node labels or titles inline and the
+                        hand-drawn SVG updates immediately; export as <strong>PNG</strong> or
+                        <strong>Mermaid (.mmd)</strong>.
+                      </li>
+                    </ul>
+                    <p class="howto-tip">
+                      Made a mistake? Use Undo/Redo (<kbd>Ctrl+Z</kbd> / <kbd>Ctrl+Y</kbd>) in the
+                      top bar, or restore a deleted block from the 5-second toast.
+                    </p>
+                  </div>
+
+                  <div class="howto-visual" aria-label="Mockup of inline block editing and hover toolbar">
+                    <div class="howto-mock">
+                      <div class="howto-mock-head">
+                        <span>Hover any block to edit</span>
+                        <span class="howto-pill-ok">Live edit</span>
+                      </div>
+                      <div class="howto-edit-box">
+                        <span class="howto-out-tag">INLINE EDITING</span>
+                        <p class="howto-edit-line">
+                          Q1 Launch Notes<span class="mock-caret"></span>
+                        </p>
+                        <div class="howto-edit-toolbar">
+                          <span>Paste</span>
+                          <span>Copy</span>
+                          <span>MD</span>
+                          <span>CSV</span>
+                          <span>PNG</span>
+                          <span>+ Row</span>
+                          <span class="howto-del">Remove</span>
+                        </div>
+                      </div>
+                      <div class="howto-edit-meta">
+                        <span>&#8630; Undo / Redo</span>
+                        <span>&#128196; Multi-page</span>
+                        <span>&#8595; Export .md / .pdf</span>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <div class="howto-controls">
+              <button type="button" class="btn btn-secondary btn-sm" id="howtoPrev">
+                &larr; Previous
+              </button>
+              <div class="howto-dots" aria-label="Slide pagination">
+                <button type="button" class="howto-dot is-active" data-howto-dot="0" aria-label="Go to step 1"></button>
+                <button type="button" class="howto-dot" data-howto-dot="1" aria-label="Go to step 2"></button>
+                <button type="button" class="howto-dot" data-howto-dot="2" aria-label="Go to step 3"></button>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="howtoNext">
+                Next &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- Screenshots showcase slots -->
-      <section class="section section-alt" id="screenshots">
+      <section class="section" id="screenshots">
         <div class="container">
           <div class="section-head">
             <p class="eyebrow">INSIDE THE APP</p>
@@ -292,7 +537,7 @@
       </section>
 
       <!-- Demo video -->
-      <section class="section" id="demo">
+      <section class="section section-alt" id="demo">
         <div class="container">
           <div class="section-head">
             <p class="eyebrow">SEE IT IN ACTION</p>
@@ -323,7 +568,7 @@
       </section>
 
       <!-- Privacy & Security -->
-      <section class="section section-alt" id="privacy">
+      <section class="section" id="privacy">
         <div class="container privacy-grid">
           <div>
             <p class="eyebrow">LOCAL-FIRST SECURITY</p>
@@ -384,7 +629,7 @@
       </section>
 
       <!-- Languages -->
-      <section class="section" id="languages">
+      <section class="section section-alt" id="languages">
         <div class="container">
           <div class="section-head">
             <p class="eyebrow">MULTILINGUAL BY DEFAULT</p>
@@ -431,7 +676,7 @@
       </section>
 
       <!-- FAQ -->
-      <section class="section section-alt" id="faq">
+      <section class="section" id="faq">
         <div class="container faq-wrap">
           <div class="section-head">
             <p class="eyebrow">QUESTIONS &amp; ANSWERS</p>
@@ -499,7 +744,7 @@
       </section>
 
       <!-- Feedback form (Web3Forms) -->
-      <section class="section" id="feedback">
+      <section class="section section-alt" id="feedback">
         <div class="container feedback-grid">
           <div>
             <p class="eyebrow">SEND FEEDBACK</p>

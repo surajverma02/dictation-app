@@ -30,6 +30,48 @@
     applyTheme(root.dataset.theme === 'night' ? 'day' : 'night');
   });
 
+  // How-to-use interactive slide carousel
+  const howtoTrack = document.getElementById('howtoTrack');
+  const howtoTabs = Array.from(document.querySelectorAll('[data-howto-tab]'));
+  const howtoDots = Array.from(document.querySelectorAll('[data-howto-dot]'));
+  const howtoPrev = document.getElementById('howtoPrev');
+  const howtoNext = document.getElementById('howtoNext');
+  const howtoShell = document.querySelector('[data-howto]');
+
+  if (howtoTrack && howtoTabs.length > 0) {
+    let slideIndex = 0;
+    const totalSlides = howtoTabs.length;
+
+    const goToSlide = (next) => {
+      slideIndex = ((next % totalSlides) + totalSlides) % totalSlides;
+      howtoTrack.style.transform = `translateX(-${(slideIndex * 100) / totalSlides}%)`;
+      howtoTabs.forEach((tab, idx) => {
+        const active = idx === slideIndex;
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-selected', String(active));
+      });
+      howtoDots.forEach((dot, idx) => {
+        dot.classList.toggle('is-active', idx === slideIndex);
+      });
+    };
+
+    howtoTabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => goToSlide(idx));
+    });
+    howtoDots.forEach((dot, idx) => {
+      dot.addEventListener('click', () => goToSlide(idx));
+    });
+    howtoPrev?.addEventListener('click', () => goToSlide(slideIndex - 1));
+    howtoNext?.addEventListener('click', () => goToSlide(slideIndex + 1));
+
+    howtoShell?.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowRight') goToSlide(slideIndex + 1);
+      if (event.key === 'ArrowLeft') goToSlide(slideIndex - 1);
+    });
+
+    goToSlide(0);
+  }
+
   // Show helpful fallback card if assets/demo.mp4 hasn't been dropped in yet.
   const demoVideo = document.getElementById('demoVideo');
   const videoFallback = document.getElementById('videoFallback');
