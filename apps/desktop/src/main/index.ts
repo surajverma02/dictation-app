@@ -55,7 +55,8 @@ import {
 } from './windows-keys';
 
 const isSmokeTest = process.argv.includes('--smoke-test');
-const DEFAULT_BACKEND_URL = process.env.DICTATION_BACKEND_URL?.trim() || 'http://127.0.0.1:4000';
+const DEFAULT_BACKEND_URL =
+  process.env.DICTATION_BACKEND_URL?.trim() || 'https://dictation-app-d084.onrender.com';
 
 let mainWindow: BrowserWindow | null = null;
 let widgetWindow: BrowserWindow | null = null;
